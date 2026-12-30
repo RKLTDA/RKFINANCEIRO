@@ -1,5 +1,7 @@
 /* Configure SHEETS_ENDPOINT with the deployed Google Apps Script web app URL. */
 const SHEETS_ENDPOINT = '';
+// Cole a URL do Web App administrativo privado para ativar o link no rodapé.
+const ADMIN_PANEL_URL = '';
 const money = n => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(n)||0);
 const fixed = [
  ['Moradia','Aluguel, condomínio, IPTU, seguro ou parcela do imóvel.','Necessidades'],
@@ -57,6 +59,5 @@ function slug(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-')}
 function start(){document.querySelector('#app').innerHTML=`<section class="hero"><div><div class="eyebrow">RK FINANCEIRO · PLANEJE COM CLAREZA</div><h1>Seu dinheiro.<br><em>Seu próximo passo.</em></h1><p>Faça um retrato da sua vida financeira em poucos minutos. Organize gastos, ganhos e investimentos e receba um diagnóstico com referências práticas para orientar suas próximas decisões.</p>${warning()}<button class="button" id="start">Começar diagnóstico <span aria-hidden="true">→</span></button><div class="benefit-row"><span>Etapas simples</span><span>Resumo personalizado</span><span>Preenchimento privado</span></div></div><div class="hero-art"><img src="assets/logo-rk.png" alt="Símbolo RK dourado e azul"></div></section>`;document.querySelector('#start').onclick=()=>{index=0;render()}}
 async function sendToSheets(){if(!SHEETS_ENDPOINT)return;const loader=document.querySelector('#loader');loader.classList.add('active','busy');try{await fetch(SHEETS_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'diagnostico',submittedAt:new Date().toISOString(),contact:state.contact,expenses:state.expenses,income:state.income,investments:state.investments,notes:state.notes,summary:totals()})})}catch(e){console.error('Falha ao enviar para Google Sheets',e)}finally{loader.classList.remove('busy');setTimeout(()=>loader.classList.remove('active'),1800)}}
 start();
-const ADMIN_PANEL_URL = 'https://script.google.com/macros/s/AKfycbyWDc5OGetdtgDjPeyvpqbk5CRFdfcl3azmjvkRzhgyN1az2ANtDYpdQhfLrA7ADwSJHw/exec';
 const adminLink=document.querySelector('#adminlink');
-if(SHEETS_ENDPOINT){adminLink.href=SHEETS_ENDPOINT+'?view=admin';adminLink.hidden=false}
+if(ADMIN_PANEL_URL){adminLink.href=ADMIN_PANEL_URL;adminLink.target='_blank';adminLink.rel='noopener noreferrer';adminLink.hidden=false}
