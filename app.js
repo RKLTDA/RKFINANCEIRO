@@ -1,7 +1,7 @@
 /* Configure SHEETS_ENDPOINT with the deployed Google Apps Script web app URL. */
-const SHEETS_ENDPOINT = '';
-// Cole a URL do Web App administrativo privado para ativar o link no rodapé.
-const ADMIN_PANEL_URL = 'https://script.google.com/macros/s/AKfycbwz95kRwh7O2_ensZz2EQ4SLHGfEM7LmJnlQrHUMXGzAwJsDWrfBTjns15pkfFEa-1iaA/exec';
+const SHEETS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwz95kRwh7O2_ensZz2EQ4SLHGfEM7LmJnlQrHUMXGzAwJsDWrfBTjns15pkfFEa-1iaA/exec';
+/* URL /exec do SEGUNDO projeto Apps Script (painel administrativo). */
+const ADMIN_URL = 'https://script.google.com/macros/s/AKfycbyWDc5OGetdtgDjPeyvpqbk5CRFdfcl3azmjvkRzhgyN1az2ANtDYpdQhfLrA7ADwSJHw/exec';
 const money = n => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(n)||0);
 const fixed = [
  ['Moradia','Aluguel, condomínio, IPTU, seguro ou parcela do imóvel.','Necessidades'],
@@ -60,4 +60,4 @@ function start(){document.querySelector('#app').innerHTML=`<section class="hero"
 async function sendToSheets(){if(!SHEETS_ENDPOINT)return;const loader=document.querySelector('#loader');loader.classList.add('active','busy');try{await fetch(SHEETS_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'diagnostico',submittedAt:new Date().toISOString(),contact:state.contact,expenses:state.expenses,income:state.income,investments:state.investments,notes:state.notes,summary:totals()})})}catch(e){console.error('Falha ao enviar para Google Sheets',e)}finally{loader.classList.remove('busy');setTimeout(()=>loader.classList.remove('active'),1800)}}
 start();
 const adminLink=document.querySelector('#adminlink');
-if(ADMIN_PANEL_URL){adminLink.href=ADMIN_PANEL_URL;adminLink.target='_blank';adminLink.rel='noopener noreferrer';adminLink.hidden=false}
+if(ADMIN_URL){adminLink.href=ADMIN_URL;adminLink.hidden=false}
