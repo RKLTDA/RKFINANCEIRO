@@ -1,7 +1,7 @@
 /* Configure SHEETS_ENDPOINT with the deployed Google Apps Script web app URL. */
 const SHEETS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwz95kRwh7O2_ensZz2EQ4SLHGfEM7LmJnlQrHUMXGzAwJsDWrfBTjns15pkfFEa-1iaA/exec';
 /* URL /exec do SEGUNDO projeto Apps Script (painel administrativo). */
-const ADMIN_URL = '';
+const ADMIN_URL = 'https://script.google.com/macros/s/AKfycbyWDc5OGetdtgDjPeyvpqbk5CRFdfcl3azmjvkRzhgyN1az2ANtDYpdQhfLrA7ADwSJHw/exec';
 const money = n => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(n)||0);
 const fixed = [
  ['Moradia','Aluguel, condomínio, IPTU, seguro ou parcela do imóvel.','Necessidades'],
