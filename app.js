@@ -1,7 +1,7 @@
 /* Configure SHEETS_ENDPOINT with the deployed Google Apps Script web app URL. */
 const SHEETS_ENDPOINT = '';
 // Cole a URL do Web App administrativo privado para ativar o link no rodapé.
-const ADMIN_PANEL_URL = '';
+const ADMIN_PANEL_URL = 'https://script.google.com/macros/s/AKfycbwz95kRwh7O2_ensZz2EQ4SLHGfEM7LmJnlQrHUMXGzAwJsDWrfBTjns15pkfFEa-1iaA/exec';
 const money = n => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(n)||0);
 const fixed = [
  ['Moradia','Aluguel, condomínio, IPTU, seguro ou parcela do imóvel.','Necessidades'],
